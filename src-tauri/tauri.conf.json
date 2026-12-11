@@ -50,6 +50,14 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
+    "macOS": {
+      "signingIdentity": "-"
+    },
+    "linux": {
+      "deb": {
+        "section": "database"
+      }
+    },
     "windows": {
       "nsis": {
         "installMode": "currentUser",

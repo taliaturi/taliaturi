@@ -10,8 +10,6 @@
     "preview": "vite preview",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
-    "release:build": "node scripts/release.mjs build",
-    "release:publish": "node scripts/release.mjs publish",
     "test": "vitest run",
     "test:integration": "cargo test --manifest-path src-tauri/Cargo.toml --features integration-tests integration_tests",
     "test:servers": "node scripts/test-servers.mjs"

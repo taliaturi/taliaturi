@@ -1,0 +1,115 @@
+# Builds the installers for Windows, Linux and macOS, started by hand from the Actions tab.
+#
+# Without "publish", the installers are kept as the run's artifacts for a week, to be tried. With it, a draft
+# release v<version> is created with the installers, their update signatures and latest.json; installed copies
+# see the version once the draft is published.
+#
+# The update key is the repository secret TAURI_SIGNING_PRIVATE_KEY (and TAURI_SIGNING_PRIVATE_KEY_PASSWORD if
+# it has one). While the repository is private its minutes are counted, macOS ten times over: a run costs about
+# 200 of the 2,000 a month.
+
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Create a draft release with the installers
+        type: boolean
+        default: false
+      notes:
+        description: What changed, in English (shown to users before they install)
+        type: string
+        default: ""
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  versions:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: The version is the same in the three places that carry it
+        run: |
+          node -e '
+            const fs = require("fs");
+            const app = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
+            const tauri = JSON.parse(fs.readFileSync("src-tauri/tauri.conf.json", "utf8")).version;
+            const cargo = fs.readFileSync("src-tauri/Cargo.toml", "utf8").match(/^version = "(.+)"$/m)[1];
+            if (app !== tauri || app !== cargo) {
+              console.error(`The versions differ: package.json ${app}, tauri.conf.json ${tauri}, Cargo.toml ${cargo}.`);
+              process.exit(1);
+            }
+          '
+      - name: A release says what changed
+        if: inputs.publish && inputs.notes == ''
+        run: |
+          echo "Write the notes to publish a release." >&2
+          exit 1
+
+  build:
+    needs: versions
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows
+            runner: windows-latest
+            args: --bundles nsis
+            bundle: src-tauri/target/release/bundle/nsis/*.exe
+          - name: linux
+            runner: ubuntu-22.04
+            args: --bundles appimage,deb
+            bundle: |
+              src-tauri/target/release/bundle/appimage/*.AppImage
+              src-tauri/target/release/bundle/deb/*.deb
+          # One application for Intel and Apple silicon.
+          - name: macos
+            runner: macos-latest
+            args: --target universal-apple-darwin --bundles app,dmg
+            bundle: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: write
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: What Tauri needs on Linux
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libdbus-1-dev patchelf
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.name == 'macos' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          key: release-${{ matrix.name }}
+      - run: npm ci
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          args: ${{ matrix.args }}
+          # Without a tag the action only builds.
+          tagName: ${{ inputs.publish && 'v__VERSION__' || '' }}
+          releaseName: Taliaturi __VERSION__
+          releaseBody: ${{ inputs.notes }}
+          releaseDraft: true
+          includeUpdaterJson: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taliaturi-${{ matrix.name }}
+          path: ${{ matrix.bundle }}
+          retention-days: 7
+          if-no-files-found: error
