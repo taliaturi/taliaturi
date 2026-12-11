@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Taliaturi's icon: an open eye watching over the tiers of a database, in the application's green. -->
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#ground)"/>
+  <!-- The tiers of a database, below the eye. -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="40">
+    <ellipse cx="512" cy="742" rx="300" ry="78"/>
+    <path d="M212 742 V 812 a 300 78 0 0 0 600 0 V 742"/>
+  </g>
+  <!-- The eye. -->
+  <path d="M212 440 Q 512 150 812 440 Q 512 730 212 440 Z" fill="none" stroke="#ffffff" stroke-width="60" stroke-linejoin="round"/>
+  <circle cx="512" cy="440" r="118" fill="#ffffff"/>
+  <circle cx="512" cy="440" r="54" fill="#047857"/>
+  <circle cx="548" cy="404" r="20" fill="#ffffff"/>
+</svg>

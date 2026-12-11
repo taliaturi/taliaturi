@@ -1,0 +1,15 @@
+# Gitleaks reads this file when it scans the repository.
+
+[extend]
+useDefault = true
+
+# The SSH keys of the integration tests' own SSH server (src-tauri/src/integration_tests.rs): its host key, and the
+# key of its test user. They open nothing outside the tests; the user key was authorised on the project lead's
+# machine for a test against OpenSSH, and that authorisation was removed on 2026-12-11.
+[[allowlists]]
+description = "SSH keys of the integration tests"
+regexTarget = "match"
+regexes = [
+  '''b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\s+QyNTUxOQAAACAMC/WiL''',
+  '''b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABADVtRxDs\s+RMNTJCE4YYirIh''',
+]

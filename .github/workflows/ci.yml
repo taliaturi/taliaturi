@@ -1,0 +1,65 @@
+# Checks every push: the frontend's types and tests, the backend's tests, and the integration tests
+# against MongoDB 8.0, as a standalone server and as a replica set. Once a week, and on request, the
+# integration tests also run against every version of the server Taliaturi is tested with.
+#
+# The repository is private, so its Actions minutes are counted: the wide run is kept off pushes.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test
+
+  backend:
+    runs-on: ubuntu-22.04
+    env:
+      CARGO_TERM_COLOR: always
+      TALIATURI_TEST_CACHE: ${{ github.workspace }}/.test-servers
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      # What Tauri needs on Linux, and D-Bus for the system credential store.
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libdbus-1-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - uses: actions/cache@v4
+        with:
+          path: .test-servers
+          key: test-servers-${{ runner.os }}-${{ hashFiles('scripts/test-servers.mjs') }}
+      # The application embeds the built frontend, so it must exist before the backend compiles.
+      - run: npm ci && npm run build
+      - run: cargo test --manifest-path src-tauri/Cargo.toml
+      - name: Integration tests, MongoDB 8.0
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: node scripts/test-servers.mjs 8.0
+      - name: Integration tests, every version tested
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/test-servers.mjs 6.0 7.0 8.0 9.0
