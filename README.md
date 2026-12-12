@@ -22,11 +22,23 @@ A desktop GUI for MongoDB: browse, edit, query and administer your databases wit
   strings are kept in the operating system's credential store, never in a file.
 - Several connections at once, SSH tunnels, tabs that keep their state, a command palette, light and dark themes.
 
-Taliaturi works with MongoDB 5.0 or later. It is tested on Windows; builds for macOS and Linux are planned.
+Taliaturi works with MongoDB 5.0 or later.
 
-## Status
+## Download
 
-Not released yet: there is no installer to download. To try it, build it from source as below.
+From the [latest release](https://github.com/taliaturi/taliaturi/releases/latest):
+
+- **Windows 10 and 11**: `Taliaturi_<version>_x64-setup.exe`, installed for your user with no administrator rights.
+- **Linux** (experimental): an AppImage, or a `.deb` for Debian and Ubuntu.
+- **macOS** (experimental): a `.dmg` for Intel and Apple silicon Macs.
+
+The installers are not signed with a certificate yet, so Windows and macOS warn the first time:
+[Installing and updating](docs/guide/installing.md) says how to get past the warning. Installed copies update
+themselves (on Linux, the AppImage does).
+
+## Documentation
+
+The [user guide](docs/guide/README.md) explains every feature, from the first connection to administering a server.
 
 ## Building from source
 
@@ -42,7 +54,7 @@ Tests: `npm test` for the frontend, `cargo test` in `src-tauri/` for the backend
 the MongoDB server installed on the machine, and `npm run test:servers -- 5.0 8.0` against the versions given, each
 downloaded once. GitHub Actions runs them on every push (`.github/workflows/ci.yml`).
 
-How installers and updates are made is in `docs/RELEASING.md`.
+How installers and updates are made is in `docs/RELEASING.md`; how the code is organised, in `docs/ARCHITECTURE.md`.
 
 ## Layout
 

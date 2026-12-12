@@ -51,6 +51,7 @@ If this file conflicts with other notes or roadmaps, this file wins.
 Authoritative documents live in `docs/` in this repository.
 
 - `docs/CURRENT_STATE.md`: what is true now
+- `docs/guide/`: the user guide, one page per area; a change to what the application does updates it too
 - `docs/PRODUCT.md`: what the product is for
 - `docs/ARCHITECTURE.md`: how the code is organised
 - `docs/ROADMAP.md`: what is open
