@@ -6,7 +6,7 @@
 #
 # The update key is the repository secret TAURI_SIGNING_PRIVATE_KEY (and TAURI_SIGNING_PRIVATE_KEY_PASSWORD if
 # it has one). While the repository is private its minutes are counted, macOS ten times over: a run costs about
-# 200 of the 2,000 a month.
+# 120 of the 2,000 a month.
 
 name: Release
 
@@ -50,6 +50,7 @@ jobs:
           exit 1
 
   build:
+    name: ${{ matrix.name }}
     needs: versions
     strategy:
       fail-fast: false
