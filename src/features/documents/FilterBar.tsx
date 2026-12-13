@@ -4,6 +4,7 @@ import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/field";
 import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/popover";
 import { cn } from "../../lib/cn";
+import { displayDate, useDateZone } from "../../lib/dates";
 import { classify, summarize, TONE_CLASS } from "../../lib/ejson";
 import type { EJson, FieldValues } from "../../services/mongoApiService";
 import { ConditionEditor } from "./ConditionEditor";
@@ -32,15 +33,22 @@ const removeClass =
 const wordClass = "px-0.5 text-xs text-subtle select-none";
 
 export function ChipValue({ value }: { value: EJson }) {
+  const zone = useDateZone();
   const classified = classify(value);
-  const text = summarize(classified);
+  // Dates as the documents show them, not as Extended JSON.
+  const date = classified.kind === "scalar" && classified.type === "Date" ? displayDate(classified.text, zone) : null;
+  const text = date?.text ?? summarize(classified);
   const shown = text.length > MAX_CHIP_TEXT ? `${text.slice(0, MAX_CHIP_TEXT)}…` : text;
 
   if (classified.kind !== "scalar") {
     return <span className="truncate text-subtle">{shown}</span>;
   }
 
-  return <span className={cn("truncate", TONE_CLASS[classified.tone])}>{classified.type === "String" ? `"${shown}"` : shown}</span>;
+  return (
+    <span className={cn("truncate", TONE_CLASS[classified.tone])} title={date?.hint}>
+      {classified.type === "String" ? `"${shown}"` : shown}
+    </span>
+  );
 }
 
 const searchCondition = (text: string, id: string = crypto.randomUUID()): Condition => ({

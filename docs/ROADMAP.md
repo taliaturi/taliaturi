@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-11
+Last updated: 2026-12-13
 Owner: project lead
 Status: authoritative
 
@@ -11,7 +11,7 @@ What is already done is described in `docs/CURRENT_STATE.md`, and is not repeate
 
 ## Where The Project Stands
 
-The 39 features of `docs/FEATURE_PLAN.md` exist and are usable.
+The features described in `docs/CURRENT_STATE.md` exist and are usable.
 The application has not been released yet; the first release is to be 0.2.0.
 
 ## Open Work
@@ -20,7 +20,7 @@ The items below are known gaps. Their order has not been decided by the project 
 
 ### New features
 
-Every feature of `docs/FEATURE_PLAN.md` is done. Which features come next has not been decided.
+Which features come next has not been decided.
 
 ### First release
 

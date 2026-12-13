@@ -12,7 +12,8 @@
     "tauri:dev": "tauri dev",
     "test": "vitest run",
     "test:integration": "cargo test --manifest-path src-tauri/Cargo.toml --features integration-tests integration_tests",
-    "test:servers": "node scripts/test-servers.mjs"
+    "test:servers": "node scripts/test-servers.mjs",
+    "screenshots": "node scripts/screenshots/take.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",
@@ -46,6 +47,7 @@
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^4.6.0",
+    "playwright-core": "^1.66.0",
     "tailwindcss": "^4.3.3",
     "typescript": "~5.8.3",
     "vite": "^7.0.4",

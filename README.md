@@ -4,6 +4,8 @@ A desktop GUI for MongoDB: browse, edit, query and administer your databases wit
 
 *Taliaturi* is Sicilian for "the one who watches".
 
+![Taliaturi showing the documents of a collection, filtered by a condition written in plain English](docs/images/documents.png)
+
 ## What it does
 
 - **Documents without queries**: list and table views, editing in place with each value's type kept, a visual
@@ -23,6 +25,10 @@ A desktop GUI for MongoDB: browse, edit, query and administer your databases wit
 - Several connections at once, SSH tunnels, tabs that keep their state, a command palette, light and dark themes.
 
 Taliaturi works with MongoDB 5.0 or later.
+
+![An aggregation pipeline with a preview of each stage, in the light theme](docs/images/aggregations.png)
+
+![The schema of a collection worked out from a sample of its documents](docs/images/schema.png)
 
 ## Download
 
@@ -53,6 +59,8 @@ npm run tauri:dev
 Tests: `npm test` for the frontend, `cargo test` in `src-tauri/` for the backend, `npm run test:integration` against
 the MongoDB server installed on the machine, and `npm run test:servers -- 5.0 8.0` against the versions given, each
 downloaded once. GitHub Actions runs them on every push (`.github/workflows/ci.yml`).
+
+`npm run screenshots` takes the images in `docs/images` again, from the interface in Chrome with invented data.
 
 How installers and updates are made is in `docs/RELEASING.md`; how the code is organised, in `docs/ARCHITECTURE.md`.
 
