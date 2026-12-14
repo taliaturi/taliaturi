@@ -62,6 +62,7 @@ Open **Settings** with Ctrl , from the footer, or from the command palette. They
 - **Startup**: whether the tabs open when you closed the application come back.
 - **Updates**: whether to look for a newer version at startup.
 - **Keyboard**: the list of shortcuts.
+- **About**: the licence of Taliaturi, and **Third-party licences**, those of the software it is built with.
 
 ## Size and readability
 

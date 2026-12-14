@@ -11,7 +11,7 @@ import { setColumnProfiles, useColumnProfilesSetting } from "../features/documen
 import { useAppVersion } from "../features/updates/UpdateDialog";
 import { checkForUpdates, setCheckAtStartup, useCheckAtStartup, useUpdateState } from "../features/updates/updates";
 import { Button } from "../components/ui/button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface SettingsDialogProps {
   theme: Theme;
@@ -111,6 +111,7 @@ export function SettingsDialog({ theme, onToggleTheme, onShowUpdate, onClose }: 
   const version = useAppVersion();
   const newer = update.status === "available" || update.status === "downloading" || update.status === "installing";
   const [zoom, setZoom] = useState(currentZoom);
+  const [licencesOpen, setLicencesOpen] = useState(false);
 
   return (
     <Dialog open onClose={onClose} title="Settings" description="Kept on this computer, for every connection.">
@@ -268,7 +269,38 @@ export function SettingsDialog({ theme, onToggleTheme, onShowUpdate, onClose }: 
             </tbody>
           </table>
         </Section>
+
+        <Section title="About">
+          <div className="flex items-center justify-between gap-4">
+            <span className="min-w-0">
+              Free software under the GNU General Public License, version 3
+              <span className="block text-xs text-subtle">Built with software from other projects, under their licences.</span>
+            </span>
+            <Button className="shrink-0" onClick={() => setLicencesOpen(true)}>
+              Third-party licences
+            </Button>
+          </div>
+        </Section>
       </div>
+      {licencesOpen && <LicencesDialog onClose={() => setLicencesOpen(false)} />}
+    </Dialog>
+  );
+}
+
+// The licences of what the application is built with, written at build time by scripts/licenses.mjs.
+function LicencesDialog({ onClose }: { onClose: () => void }) {
+  const [text, setText] = useState<string | null>(null);
+  useEffect(() => {
+    import("../generated/third-party-licenses.txt?raw")
+      .then((module) => setText(module.default))
+      .catch(() => setText("The licences are added when the application is built (npm run build)."));
+  }, []);
+
+  return (
+    <Dialog open onClose={onClose} title="Third-party licences" description="The software Taliaturi is built with." wide>
+      <pre className="h-[60vh] overflow-auto px-5 py-4 font-mono text-xs whitespace-pre-wrap text-muted">
+        {text ?? "Loading…"}
+      </pre>
     </Dialog>
   );
 }
