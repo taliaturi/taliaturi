@@ -1,0 +1,7 @@
+# The workflows' actions are pinned to commits; Dependabot proposes the newer ones once a month.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
