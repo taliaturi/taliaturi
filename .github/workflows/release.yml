@@ -6,8 +6,6 @@
 #
 # The update key is the repository secret TAURI_SIGNING_PRIVATE_KEY (and TAURI_SIGNING_PRIVATE_KEY_PASSWORD if
 # it has one). Every action is pinned to a commit, not a tag that could be moved, since the job holds that key.
-# While the repository is private its minutes are counted, macOS ten times over: a run costs about
-# 120 of the 2,000 a month.
 
 name: Release
 

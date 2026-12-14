@@ -1,8 +1,7 @@
-# Checks every push: the frontend's types and tests, the backend's tests, and the integration tests
-# against MongoDB 8.0, as a standalone server and as a replica set. Once a week, and on request, the
-# integration tests also run against every version of the server Taliaturi is tested with.
-#
-# The repository is private, so its Actions minutes are counted: the wide run is kept off pushes.
+# Checks every push and pull request: the frontend's types and tests, the backend's tests, and the
+# integration tests against every version of the server Taliaturi is tested with, each as a standalone
+# server and as a replica set. The weekly run catches a new release of one of those versions, which the
+# tests always fetch.
 
 name: CI
 
@@ -59,9 +58,5 @@ jobs:
       # The application embeds the built frontend, so it must exist before the backend compiles.
       - run: npm ci && npm run build
       - run: cargo test --manifest-path src-tauri/Cargo.toml
-      - name: Integration tests, MongoDB 8.0
-        if: github.event_name == 'push' || github.event_name == 'pull_request'
-        run: node scripts/test-servers.mjs 8.0
       - name: Integration tests, every version tested
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node scripts/test-servers.mjs 6.0 7.0 8.0 9.0
