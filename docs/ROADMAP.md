@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-13
+Last updated: 2027-01-01
 Owner: project lead
 Status: authoritative
 
@@ -16,7 +16,18 @@ The application has not been released yet; the first release is to be 0.2.0.
 
 ## Open Work
 
-The items below are known gaps. Their order has not been decided by the project lead; they are grouped, not ranked.
+The items below are known gaps. The high-priority ones come first; the order of the others has not been decided by the
+project lead, and they are grouped, not ranked.
+
+### High priority
+
+Data left on the computer after the user asked to delete it. `PRIVACY.md` describes today's behaviour, so update it with
+each fix:
+
+- deleting a connection leaves its query history, saved pipelines, backup plans and interface state, including the
+  statements recently run in its shell
+- clearing the query history leaves the statements each connection's shell recalls, which are kept separately and can
+  contain a password typed there
 
 ### New features
 
